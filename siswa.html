@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Profil Kelas XI IPA 1</title>
+  <meta name="description" content="Profil pengurus dan siswa Kelas IX-2 MTSN 3 Langkat, lengkap dengan pencarian." />
+  <title>Profil Siswa Kelas IX-2</title>
 
-  <!-- Tailwind CSS CDN & Config -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,7 +18,6 @@
     }
   </script>
 
-  <!-- Custom Component Styles -->
   <style type="text/tailwindcss">
     @layer components {
       .card {
@@ -22,29 +25,50 @@
                hover:shadow-xl transition-transform transition-opacity
                duration-700 opacity-0 translate-y-6;
       }
+      .nav-link {
+        @apply relative pb-1;
+      }
+      .nav-link::after {
+        content: "";
+        @apply absolute left-0 bottom-0 w-full h-0.5 bg-current;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s ease;
+      }
+      .nav-link:hover::after,
+      .nav-link:focus-visible::after,
+      .nav-link[aria-current="page"]::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
     }
   </style>
 </head>
 
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 antialiased min-h-screen">
-
-  <!-- Skip Link for Accessibility -->
-  <a href="#main" class="sr-only focus:not-sr-only p-2 bg-indigo-600 text-white rounded">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 bg-indigo-600 text-white px-4 py-2 rounded-lg">
     Lompat ke konten utama
   </a>
 
-  <!-- Header with Theme Toggle -->
-  <header class="bg-indigo-700 text-white py-8 shadow-lg relative">
-    <div class="container mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between">
-      <div>
-        <h1 class="text-3xl md:text-4xl font-extrabold">Nama Siswa Kelas IX-2 </h1>
-        <p class="mt-1 opacity-90">MTSN 3 Langkat</p>
+  <nav class="bg-white/80 dark:bg-gray-900/80 backdrop-blur sticky top-0 z-50 border-b border-indigo-100 dark:border-gray-800">
+    <div class="container mx-auto px-4 flex items-center justify-between py-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">IX</div>
+        <div>
+          <p class="font-semibold text-indigo-900 dark:text-indigo-100">Kelas IX-2</p>
+          <p class="text-xs text-indigo-500">MTSN 3 Langkat</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-indigo-900 dark:text-indigo-100">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="siswa.html" aria-current="page">Profil Siswa</a>
+        <a class="nav-link" href="galeri.html">Galeri</a>
       </div>
       <button
         id="theme-toggle"
         aria-label="Beralih ke mode gelap"
         aria-pressed="false"
-        class="p-2 bg-white/30 rounded-full hover:bg-white/50 transition focus:outline-none focus:ring-2 focus:ring-indigo-300"
+        class="p-2 bg-white/40 dark:bg-gray-700/60 rounded-full hover:bg-white/60 transition focus:outline-none focus:ring-2 focus:ring-indigo-300"
       >
         <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg"
              class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -62,70 +86,100 @@
         </svg>
       </button>
     </div>
-    <div class="absolute bottom-0 w-full overflow-hidden leading-none">
-      <svg viewBox="0 0 1200 100" class="w-full h-8">
-        <path d="M0,0 C600,100 600,0 1200,100 L1200,0 L0,0 Z" fill="white"/>
-      </svg>
+  </nav>
+
+  <header class="bg-indigo-700 text-white py-10">
+    <div class="container mx-auto px-4 md:px-6 lg:px-8">
+      <h1 class="text-3xl md:text-4xl font-extrabold">Profil Siswa Kelas IX-2</h1>
+      <p class="mt-2 opacity-90">MTSN 3 Langkat | Tahun Ajaran 2025/2026</p>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main id="main" class="container mx-auto px-4 md:px-6 lg:px-8 py-10 space-y-12">
+    <section class="grid gap-6 md:grid-cols-3">
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-indigo-500 font-medium">Jumlah Siswa</p>
+        <p class="text-3xl font-bold mt-2">33</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">16 Laki-laki • 17 Perempuan</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-indigo-500 font-medium">Wali Kelas</p>
+        <p class="text-xl font-semibold mt-2">Ibu Elpita Wati, M.Pd</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Fiqih</p>
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-indigo-500 font-medium">Fokus</p>
+        <p class="text-xl font-semibold mt-2">Disiplin & Kolaborasi</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Penguatan karakter dan prestasi akademik.</p>
+      </div>
+    </section>
 
-    <!-- Search Field -->
-    <div class="flex justify-end">
-      <input
-        id="search"
-        type="text"
-        aria-label="Cari nama atau jabatan"
-        aria-controls="struktur-kelas"
-        placeholder="🔍 Cari nama atau jabatan..."
-        class="w-full md:w-1/3 p-2 border border-indigo-300 rounded-md
-               focus:ring focus:ring-indigo-300 transition"
-      />
-    </div>
+    <section class="grid gap-4 md:grid-cols-[1fr_auto] items-center">
+      <div class="flex flex-wrap items-center gap-3">
+        <input
+          id="search"
+          type="text"
+          aria-label="Cari nama atau jabatan"
+          aria-controls="struktur-kelas"
+          placeholder="🔍 Cari nama atau jabatan..."
+          class="w-full md:w-1/2 p-2 border border-indigo-300 rounded-md
+                 focus:ring focus:ring-indigo-300 transition bg-white dark:bg-gray-800"
+        />
+        <select id="role-filter" class="p-2 border border-indigo-300 rounded-md bg-white dark:bg-gray-800">
+          <option value="all">Semua Jabatan</option>
+          <option value="pengurus">Pengurus</option>
+          <option value="siswa">Siswa</option>
+        </select>
+      </div>
+      <p id="card-count" class="text-sm text-gray-500 dark:text-gray-400 text-right">Menampilkan 0 profil</p>
+    </section>
 
-    <!-- Class Structure -->
     <section
       id="struktur-kelas"
       role="region"
       aria-live="polite"
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
     >
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="pengurus">
         <h3 class="text-xl font-semibold mb-1">Ketua Kelas</h3>
         <p>Dzakwan Rafiq Harahap</p>
       </article>
 
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="pengurus">
         <h3 class="text-xl font-semibold mb-1">Wakil Ketua</h3>
         <p>Shohib Rizky Maulana</p>
       </article>
 
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="pengurus">
         <h3 class="text-xl font-semibold mb-1">Sekretaris</h3>
-        <p>Haura Insyiah</p>
+        <p>Haura Insiyah</p>
       </article>
 
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="pengurus">
         <h3 class="text-xl font-semibold mb-1">Bendahara 1</h3>
         <p>Zafira Khaifa Nakiya</p>
       </article>
 
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="pengurus">
         <h3 class="text-xl font-semibold mb-1">Bendahara 2</h3>
         <p>Khairuz Zafira</p>
       </article>
 
-      <article class="card" data-reveal>
+      <article class="card" data-reveal data-role="siswa">
         <h3 class="text-xl font-semibold mb-1">Siswa</h3>
         <p>Riziq Fahrezzi</p>
       </article>
     </section>
 
+    <section class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm">
+      <h2 class="text-2xl font-semibold mb-3">Catatan Kelas</h2>
+      <p class="text-gray-600 dark:text-gray-300">
+        Daftar siswa lengkap dapat terus diperbarui oleh pengelola kelas. Gunakan fitur pencarian
+        dan filter untuk menemukan profil pengurus atau siswa dengan cepat.
+      </p>
+    </section>
   </main>
 
-  <!-- Back to Top Button -->
   <button
     id="back-to-top"
     hidden
@@ -136,7 +190,6 @@
     ↑
   </button>
 
-  <!-- Footer -->
   <footer class="bg-indigo-900 text-white py-8">
     <div class="container mx-auto px-4 text-center">
       <p>© 2025 MTSN 3 Langkat. Dibuat oleh Siswa kelas IX-2.</p>
@@ -144,10 +197,8 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Theme Toggle
       const btn        = document.getElementById('theme-toggle');
       const iconSun    = document.getElementById('icon-sun');
       const iconMoon   = document.getElementById('icon-moon');
@@ -173,10 +224,8 @@
         localStorage.setItem(THEME_KEY, next);
       });
 
-      // Smooth transition
       root.style.transition = 'background-color .3s, color .3s';
 
-      // Scroll reveal
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -188,20 +237,35 @@
 
       document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
 
-      // Back to top
       const btnTop = document.getElementById('back-to-top');
       window.addEventListener('scroll', () => btnTop.hidden = window.scrollY < 300);
       btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      // Search filter
       const input = document.getElementById('search');
-      const cards = document.querySelectorAll('.card');
-      input.addEventListener('input', () => {
+      const roleFilter = document.getElementById('role-filter');
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const countLabel = document.getElementById('card-count');
+
+      function applyFilters() {
         const query = input.value.toLowerCase().trim();
+        const role = roleFilter.value;
+        let visibleCount = 0;
+
         cards.forEach(card => {
-          card.style.display = card.textContent.toLowerCase().includes(query) ? '' : 'none';
+          const matchesQuery = card.textContent.toLowerCase().includes(query);
+          const matchesRole = role === 'all' || card.dataset.role === role;
+          const show = matchesQuery && matchesRole;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
         });
-      });
+
+        countLabel.textContent = `Menampilkan ${visibleCount} profil`;
+      }
+
+      input.addEventListener('input', applyFilters);
+      roleFilter.addEventListener('change', applyFilters);
+
+      applyFilters();
     });
   </script>
 </body>

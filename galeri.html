@@ -1,55 +1,133 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galeri foto Kelas IX-2 MTSN 3 Langkat, lengkap dengan filter dan pencarian." />
   <title>Galeri Foto Kelas IX-2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .nav-link {
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link[aria-current="page"]::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+    }
+  </style>
 </head>
 
 <body class="min-h-screen bg-gray-100">
+  <a href="#galeri" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 bg-indigo-600 text-white px-4 py-2 rounded-lg">
+    Lewati ke galeri
+  </a>
+
+  <!-- Navbar -->
+  <nav class="bg-white/80 backdrop-blur sticky top-0 z-50 border-b border-indigo-100">
+    <div class="container mx-auto px-4 flex items-center justify-between py-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">IX</div>
+        <div>
+          <p class="font-semibold text-indigo-900">Kelas IX-2</p>
+          <p class="text-xs text-indigo-500">MTSN 3 Langkat</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-indigo-900">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="siswa.html">Profil Siswa</a>
+        <a class="nav-link" href="galeri.html" aria-current="page">Galeri</a>
+      </div>
+      <a href="index.html"
+         class="md:hidden inline-flex items-center px-3 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium">
+        Beranda
+      </a>
+    </div>
+  </nav>
 
   <!-- Header -->
-  <header class="bg-indigo-700 text-white py-6">
+  <header class="bg-indigo-700 text-white py-8">
     <div class="container mx-auto px-4">
       <h1 class="text-3xl font-bold">Galeri Kelas IX-2</h1>
       <p class="mt-2">MTSN 3 Langkat | Tahun Ajaran 2025/2026</p>
     </div>
   </header>
 
-  <!-- Category Navigation -->
-  <div class="container mx-auto px-4 py-6">
-    <div class="flex flex-wrap justify-center gap-4">
-      <button
-        role="button"
-        tabindex="0"
-        class="category-btn active px-6 py-2 rounded-full bg-indigo-600 text-white transition-colors"
-        data-category="all-students"
-        aria-pressed="true">
-        Foto Bersama
-      </button>
-      <button
-        role="button"
-        tabindex="0"
-        class="category-btn px-6 py-2 rounded-full bg-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
-        data-category="girls"
-        aria-pressed="false">
-        Siswi Perempuan
-      </button>
-      <button
-        role="button"
-        tabindex="0"
-        class="category-btn px-6 py-2 rounded-full bg-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
-        data-category="boys"
-        aria-pressed="false">
-        Siswa Laki-laki
-      </button>
+  <!-- Filters -->
+  <div class="container mx-auto px-4 py-8">
+    <div class="grid gap-4 md:grid-cols-[1fr_auto] items-center">
+      <div class="flex flex-wrap justify-center md:justify-start gap-3">
+        <button
+          role="button"
+          tabindex="0"
+          class="category-btn active px-6 py-2 rounded-full bg-indigo-600 text-white transition-colors"
+          data-category="all-students"
+          aria-pressed="true">
+          Foto Bersama
+        </button>
+        <button
+          role="button"
+          tabindex="0"
+          class="category-btn px-6 py-2 rounded-full bg-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+          data-category="girls"
+          aria-pressed="false">
+          Siswi Perempuan
+        </button>
+        <button
+          role="button"
+          tabindex="0"
+          class="category-btn px-6 py-2 rounded-full bg-indigo-100 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+          data-category="boys"
+          aria-pressed="false">
+          Siswa Laki-laki
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-center md:justify-end gap-3">
+        <input
+          id="search-gallery"
+          type="text"
+          placeholder="Cari keterangan..."
+          class="px-4 py-2 rounded-lg border border-indigo-200 focus:ring focus:ring-indigo-200"
+          aria-label="Cari foto dalam galeri"
+        />
+        <select id="sort-gallery" class="px-4 py-2 rounded-lg border border-indigo-200">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+        </select>
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center justify-between text-sm text-gray-600">
+      <p id="gallery-count">Menampilkan 0 foto</p>
+      <p class="hidden md:block">Klik foto untuk melihat lebih detail.</p>
     </div>
   </div>
 
   <!-- Gallery Grid -->
-  <section class="container mx-auto px-4 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <section id="galeri" class="container mx-auto px-4 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
 
       <!-- Foto Bersama -->
       <div
@@ -60,6 +138,7 @@
           src="img/fotbar.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -77,6 +156,7 @@
           src="img/fotbar1.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -94,6 +174,7 @@
           src="img/fotbar2.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -111,6 +192,7 @@
           src="img/fotbar-cewe3.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -128,6 +210,7 @@
           src="img/fotbar4.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -145,6 +228,7 @@
           src="img/fotbar5.jpg"
           alt="Foto Bersama Kelas"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -163,6 +247,7 @@
           src="img/fotbar-cewe.jpg"
           alt="Foto Siswi"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -180,6 +265,7 @@
           src="img/fotbar-cewe2.jpg"
           alt="Foto Siswi"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -197,6 +283,7 @@
           src="img/fotbar-cewe3.jpg"
           alt="Foto Siswi"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -215,6 +302,7 @@
           src="img/fotbar-cowo.jpg"
           alt="Foto Siswa"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -232,6 +320,7 @@
           src="img/fotbar-cowo2.jpg"
           alt="Foto Siswa"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -249,6 +338,7 @@
           src="img/fotbar-cowo3.jpg"
           alt="Foto Siswa"
           loading="lazy"
+          decoding="async"
           class="w-full aspect-[4/3] object-cover rounded-lg shadow-lg">
         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
           <div class="text-white text-center p-4">
@@ -259,116 +349,135 @@
       </div>
 
     </div>
+    <div id="empty-gallery" class="hidden text-center text-gray-500 mt-10">
+      Tidak ada foto yang sesuai dengan pencarian atau filter.
+    </div>
   </section>
 
   <!-- Footer -->
   <footer class="bg-indigo-900 text-white py-8">
     <div class="container mx-auto px-4 text-center">
-      <p>© 2025 Kelas IX 2 - MTS Negeri 3 Langkat</p>
-      <p class="mt-2 text-indigo-300">Website ini dikelola oleh Seluruh Siswa IX-2</p>
+      <p>© 2025 MTSN 3 Langkat. Dibuat oleh Siswa kelas IX-2.</p>
+      <p class="mt-2 text-indigo-300">Website dikelola bersama oleh seluruh siswa</p>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div
-    id="lightbox"
-    class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
-    <div class="bg-white rounded-lg overflow-hidden flex max-w-4xl w-full mx-4">
-      
-      <!-- Full Image -->
-      <div class="flex-1 bg-black">
-        <img
-          id="lightbox-img"
-          src=""
-          alt="Full Size"
-          class="w-full h-full object-contain">
+  <button id="back-to-top"
+          class="fixed bottom-6 right-6 hidden bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 transition">
+    ↑
+  </button>
+
+  <!-- Modal -->
+  <div id="lightbox" class="fixed inset-0 bg-black/70 modal-backdrop hidden items-center justify-center p-6">
+    <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+        <div>
+          <p id="lightbox-title" class="font-semibold text-gray-800">Foto Kegiatan</p>
+          <p id="lightbox-date" class="text-xs text-gray-500"></p>
+        </div>
+        <button id="lightbox-close" aria-label="Tutup" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
       </div>
-      
-      <!-- Date Info -->
-      <div class="flex-1 p-6 relative">
-        <button
-          id="lightbox-close"
-          class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl leading-none">
-          &times;
-        </button>
-        <h3 class="text-xl font-bold mb-4">Detail Foto</h3>
-        <p id="lightbox-date" class="text-gray-700"></p>
-      </div>
-      
+      <img id="lightbox-image" src="" alt="" class="w-full object-cover max-h-[70vh]" />
     </div>
   </div>
 
-  <!-- Scripts -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Category filter
-      const categoryButtons = document.querySelectorAll('.category-btn');
-      const galleryItems    = document.querySelectorAll('.gallery-item');
+      const buttons = document.querySelectorAll('.category-btn');
+      const items = Array.from(document.querySelectorAll('.gallery-item'));
+      const countLabel = document.getElementById('gallery-count');
+      const searchInput = document.getElementById('search-gallery');
+      const sortSelect = document.getElementById('sort-gallery');
+      const emptyState = document.getElementById('empty-gallery');
+      const grid = document.getElementById('gallery-grid');
 
-      function filterCategory(cat) {
-        galleryItems.forEach(item => {
-          const show = cat === 'all-students' || item.dataset.category === cat;
-          item.classList.toggle('hidden', !show);
-        });
+      let activeCategory = 'all-students';
+
+      function parseDate(dateString) {
+        return new Date(dateString.replace('Maret', 'March').replace('April', 'April'));
       }
 
-      function setActive(btn) {
-        categoryButtons.forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.classList.toggle('bg-indigo-600', isActive);
-          b.classList.toggle('text-white', isActive);
-          b.classList.toggle('bg-indigo-100', !isActive);
-          b.classList.toggle('text-indigo-600', !isActive);
-          b.setAttribute('aria-pressed', isActive);
+      function applyFilters() {
+        const query = searchInput.value.toLowerCase().trim();
+        const filtered = items.filter(item => {
+          const category = item.dataset.category;
+          const text = item.textContent.toLowerCase();
+          const matchesCategory = activeCategory === 'all-students' ? category === 'all-students' : category === activeCategory;
+          return matchesCategory && text.includes(query);
         });
+
+        const sorted = filtered.sort((a, b) => {
+          const dateA = parseDate(a.dataset.date);
+          const dateB = parseDate(b.dataset.date);
+          return sortSelect.value === 'newest' ? dateB - dateA : dateA - dateB;
+        });
+
+        items.forEach(item => item.classList.add('hidden'));
+        sorted.forEach(item => {
+          item.classList.remove('hidden');
+          grid.appendChild(item);
+        });
+
+        countLabel.textContent = `Menampilkan ${sorted.length} foto`;
+        emptyState.classList.toggle('hidden', sorted.length !== 0);
       }
 
-      // default state
-      setActive(categoryButtons[0]);
-      filterCategory('all-students');
-
-      categoryButtons.forEach(button => {
+      buttons.forEach(button => {
         button.addEventListener('click', () => {
-          setActive(button);
-          filterCategory(button.dataset.category);
-        });
-        button.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            button.click();
-          }
+          buttons.forEach(btn => {
+            btn.classList.remove('bg-indigo-600', 'text-white', 'active');
+            btn.classList.add('bg-indigo-100', 'text-indigo-600');
+            btn.setAttribute('aria-pressed', 'false');
+          });
+          button.classList.add('bg-indigo-600', 'text-white', 'active');
+          button.classList.remove('bg-indigo-100', 'text-indigo-600');
+          button.setAttribute('aria-pressed', 'true');
+          activeCategory = button.dataset.category;
+          applyFilters();
         });
       });
 
-      // Lightbox
-      const lightbox = document.getElementById('lightbox');
-      const lbImg    = document.getElementById('lightbox-img');
-      const lbDate   = document.getElementById('lightbox-date');
-      const lbClose  = document.getElementById('lightbox-close');
+      searchInput.addEventListener('input', applyFilters);
+      sortSelect.addEventListener('change', applyFilters);
 
-      document.querySelectorAll('.gallery-item img').forEach(img => {
-        img.addEventListener('click', e => {
-          const wrapper = e.currentTarget.closest('.gallery-item');
-          lbImg.src     = e.currentTarget.src;
-          lbDate.textContent = 'Diambil pada: ' + (wrapper.dataset.date || 'Tanggal tidak tersedia');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDate = document.getElementById('lightbox-date');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      items.forEach(item => {
+        item.addEventListener('click', () => {
+          const image = item.querySelector('img');
+          lightboxImage.src = image.src;
+          lightboxImage.alt = image.alt;
+          lightboxTitle.textContent = item.querySelector('h3')?.textContent || 'Foto Kegiatan';
+          lightboxDate.textContent = item.dataset.date;
           lightbox.classList.remove('hidden');
           lightbox.classList.add('flex');
         });
       });
 
-      function closeLb() {
+      lightboxClose.addEventListener('click', () => {
         lightbox.classList.add('hidden');
         lightbox.classList.remove('flex');
-      }
+      });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+        }
+      });
 
-      lbClose.addEventListener('click', closeLb);
-      lightbox.addEventListener('click', e => {
-        if (e.target === lightbox) closeLb();
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('hidden', window.scrollY < 400);
       });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeLb();
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+
+      applyFilters();
     });
   </script>
 </body>
